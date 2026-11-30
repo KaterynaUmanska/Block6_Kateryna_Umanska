@@ -1,0 +1,33 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: umka-config
+  namespace: umka
+data:
+  POSTGRES_DB: "purchase_db"
+
+  SPRING_DATASOURCE_URL: "jdbc:postgresql://postgres:5432/purchase_db"
+
+  RABBITMQ_HOST: "rabbitmq"
+  RABBITMQ_PORT: "5672"
+
+  EMAIL_RABBIT_EXCHANGE: "email-created-exchange"
+
+  MONGO_ADDRESS: "mongodb://mongo:27017/block4"
+
+  RECORD_SERVICE_URL: "http://block2:8080"
+
+  ELASTICSEARCH_URL: "http://elasticsearch:9200"
+
+  SMTP_HOST: "smtp.gmail.com"
+  SMTP_PORT: "587"
+
+  EMAIL_RETRY_MAX_ATTEMPTS: "0"
+  EMAIL_PENDING_RECOVERY_DELAY: "600000"
+
+  JAVA_BACKEND_URL: "http://block2:8080"
+  FRONTEND_URL: "http://block3:80"
+  NODE_BACKEND_URL: "http://block4:7777"
+  NOTIFICATION_SERVICE_URL: "http://block5:8085"
+
+  SESSION_COOKIE_SECURE: "true"

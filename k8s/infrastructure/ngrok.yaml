@@ -1,0 +1,51 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ngrok
+  namespace: umka
+  labels:
+    app: ngrok
+spec:
+  replicas: 1
+
+  strategy:
+    type: Recreate
+
+  selector:
+    matchLabels:
+      app: ngrok
+
+  template:
+    metadata:
+      labels:
+        app: ngrok
+
+    spec:
+      automountServiceAccountToken: false
+
+      containers:
+        - name: ngrok
+          image: ngrok/ngrok:3
+
+          args:
+            - http
+            - http://nginx-nginx-ingress-controller:80
+            - --url=https://premises-lunchbox-overture.ngrok-free.dev
+            - --log=stdout
+            - --inspect=false
+            - --request-header-remove=X-Forwarded-Port
+            - --request-header-add=X-Forwarded-Port:443
+
+          env:
+            - name: NGROK_AUTHTOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: ngrok-secret
+                  key: NGROK_AUTHTOKEN
+
+          resources:
+            requests:
+              cpu: 25m
+              memory: 64Mi
+            limits:
+              memory: 256Mi

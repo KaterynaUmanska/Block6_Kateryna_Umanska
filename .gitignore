@@ -1,10 +1,27 @@
+# Maven
 target/
+
+# IDE
 .idea/
 *.iml
 
+# Environment variables
 .env
 .env.*
 !.env.example
 
-k8s/
+# Kubernetes secrets
+k8s/secret.yaml
 k8s/ngrok-secret.yaml
+k8s/secrets.env
+
+# Google Cloud credentials
+*-credentials.json
+service-account*.json
+gha-creds-*.json
+
+# Logs
+*.log
+
+# Docker data
+docker/data/

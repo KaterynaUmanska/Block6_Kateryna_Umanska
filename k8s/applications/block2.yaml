@@ -1,0 +1,119 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: block2
+  namespace: umka
+spec:
+  type: ClusterIP
+  selector:
+    app: block2
+  ports:
+    - name: http
+      port: 8080
+      targetPort: 8080
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: block2
+  namespace: umka
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: block2
+  template:
+    metadata:
+      labels:
+        app: block2
+    spec:
+      containers:
+        - name: block2
+          image: europe-west1-docker.pkg.dev/project-13700bc0-0a50-4a6b-be9/umka/block2:1.0.0
+          imagePullPolicy: IfNotPresent
+
+          ports:
+            - containerPort: 8080
+
+          env:
+            - name: SPRING_DATASOURCE_URL
+              valueFrom:
+                configMapKeyRef:
+                  name: umka-config
+                  key: SPRING_DATASOURCE_URL
+
+            - name: SPRING_DATASOURCE_USERNAME
+              valueFrom:
+                secretKeyRef:
+                  name: umka-secrets
+                  key: SPRING_DATASOURCE_USERNAME
+
+            - name: SPRING_DATASOURCE_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: umka-secrets
+                  key: SPRING_DATASOURCE_PASSWORD
+
+            - name: RABBITMQ_HOST
+              valueFrom:
+                configMapKeyRef:
+                  name: umka-config
+                  key: RABBITMQ_HOST
+
+            - name: RABBITMQ_PORT
+              valueFrom:
+                configMapKeyRef:
+                  name: umka-config
+                  key: RABBITMQ_PORT
+
+            - name: RABBITMQ_USERNAME
+              valueFrom:
+                secretKeyRef:
+                  name: umka-secrets
+                  key: RABBITMQ_USERNAME
+
+            - name: RABBITMQ_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: umka-secrets
+                  key: RABBITMQ_PASSWORD
+
+            - name: EMAIL_NOTIFICATION_RECIPIENT
+              valueFrom:
+                secretKeyRef:
+                  name: umka-secrets
+                  key: EMAIL_NOTIFICATION_RECIPIENT
+
+            - name: EMAIL_RABBIT_EXCHANGE
+              valueFrom:
+                configMapKeyRef:
+                  name: umka-config
+                  key: EMAIL_RABBIT_EXCHANGE
+
+            - name: JAVA_TOOL_OPTIONS
+              value: "-Xms128m -Xmx512m"
+
+          resources:
+            requests:
+              cpu: 200m
+              memory: 512Mi
+            limits:
+              memory: 1Gi
+
+          startupProbe:
+            tcpSocket:
+              port: 8080
+            periodSeconds: 5
+            failureThreshold: 60
+
+          readinessProbe:
+            tcpSocket:
+              port: 8080
+            periodSeconds: 10
+
+          livenessProbe:
+            tcpSocket:
+              port: 8080
+            periodSeconds: 20
+            failureThreshold: 3

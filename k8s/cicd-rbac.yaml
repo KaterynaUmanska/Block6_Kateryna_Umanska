@@ -1,0 +1,36 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: umka-cicd-role
+  namespace: umka
+rules:
+  - apiGroups:
+      - apps
+    resources:
+      - deployments
+    resourceNames:
+      - block2
+      - block3
+      - block4
+      - block5
+      - block6
+    verbs:
+      - get
+      - patch
+      - watch
+      - list
+
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: umka-cicd-role-binding
+  namespace: umka
+subjects:
+  - kind: User
+    name: umka-cicd@project-13700bc0-0a50-4a6b-be9.iam.gserviceaccount.com
+    apiGroup: rbac.authorization.k8s.io
+roleRef:
+  kind: Role
+  name: umka-cicd-role
+  apiGroup: rbac.authorization.k8s.io

@@ -1,0 +1,16 @@
+target
+.git
+.github
+.idea
+*.iml
+.env
+.env.*
+!.env.example
+*.log
+
+k8s/secret.yaml
+k8s/secrets.env
+
+*-credentials.json
+service-account*.json
+gha-creds-*.json

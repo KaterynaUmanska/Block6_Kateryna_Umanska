@@ -1,0 +1,10 @@
+target/
+.idea/
+*.iml
+
+.env
+.env.*
+!.env.example
+
+k8s/
+k8s/ngrok-secret.yaml

@@ -57,7 +57,7 @@ https://premises-lunchbox-overture.ngrok-free.dev/purchase-records
 - формування CSV-звітів
 - публікацію повідомлень у RabbitMQ після створення нового PurchaseRecord
 
-Внутрішній порт сервісу: 8080.
+Внутрішній порт сервісу: 8080
 
 ### Block3 - Frontend
 

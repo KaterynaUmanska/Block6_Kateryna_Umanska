@@ -944,19 +944,56 @@ mvn clean verify
 12. Виконати вихід з облікового запису.
 13. Переконатися, що після виходу захищені API повертають HTTP 401 Unauthorized.
 
-Для перевірки профілю користувача:
+### Посилання для перевірки роботи сервісів
+
+Основний інтерфейс застосунку:
+
+https://premises-lunchbox-overture.ngrok-free.dev/purchase-records
+
+Автентифікація через Google:
+
+https://premises-lunchbox-overture.ngrok-free.dev/oauth2/authorization/google
+
+Отримання інформації про поточного користувача:
 
 https://premises-lunchbox-overture.ngrok-free.dev/profile
 
-Для перевірки статусів електронних листів:
+Отримання списку матеріалів (Block2):
+
+https://premises-lunchbox-overture.ngrok-free.dev/api/materials
+
+Отримання інформації про окремий матеріал (Block2):
+
+https://premises-lunchbox-overture.ngrok-free.dev/api/materials/1
+
+Отримання інформації про окремий запис закупівлі (Block2):
+
+https://premises-lunchbox-overture.ngrok-free.dev/api/purchases/1
+
+Отримання історії змін запису закупівлі (Block4):
+
+https://premises-lunchbox-overture.ngrok-free.dev/api/changes-history?recordId=1&size=10&from=0
+
+Отримання списку електронних листів та їхніх статусів (Block5):
 
 https://premises-lunchbox-overture.ngrok-free.dev/api/emails
 
-Для перевірки стану Gateway:
+Для отримання інформації про окремий електронний лист використовується endpoint `GET /api/emails/{id}`.
+
+Отримання CSRF Token (Block6):
+
+https://premises-lunchbox-overture.ngrok-free.dev/csrf
+
+Перевірка стану Gateway (Block6):
 
 https://premises-lunchbox-overture.ngrok-free.dev/actuator/health
 
-Endpoint-и /profile та /api/emails доступні лише після успішної автентифікації.
+Усі захищені API доступні лише після успішної автентифікації через Google.
+
+Ідентифікатор 1 використовується як приклад. Для перевірки необхідно вказати ідентифікатор наявного матеріалу або запису закупівлі.
+
+Для перевірки endpoint-ів, які використовують методи POST, PUT та DELETE, необхідно використовувати frontend або HTTP-клієнт із дійсною сесією та CSRF Token.
+
 
 ## Безпека конфігурації
 

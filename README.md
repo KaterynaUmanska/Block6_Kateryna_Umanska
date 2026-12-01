@@ -22,31 +22,6 @@ https://premises-lunchbox-overture.ngrok-free.dev/purchase-records
 - [Block5 - Email Service](https://github.com/KaterynaUmanska/Block5_Kateryna_Umanska)
 - [Block6 - API Gateway](https://github.com/KaterynaUmanska/Block6_Kateryna_Umanska)
 
-## Використані технології
-
-- Java 21
-- Spring Boot 3.3.13
-- Spring Cloud Gateway
-- Spring Security
-- Spring WebFlux
-- OAuth 2.0
-- OpenID Connect
-- Maven
-- JUnit 5
-- Spring Boot Test
-- Spring Security Test
-- WebTestClient
-- Docker
-- Docker Compose
-- Kubernetes
-- Google Kubernetes Engine
-- Google Artifact Registry
-- NGINX Ingress Controller
-- Helm
-- ngrok
-- GitHub Actions
-- Workload Identity Federation
-
 ## Основна функціональність
 
 - Інтеграція мікросервісів попередніх блоків
